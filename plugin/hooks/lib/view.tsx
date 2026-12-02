@@ -228,7 +228,7 @@ export function undoneCard(c: Ctx, items: UndoneItem[], tasks: TaskLine[], o: Un
       </Box>,
     )
   }
-  if (open.length > shown.length) rows.push(<Text key="u-more" dimColor>{`and ${open.length - shown.length} more (left_undone_list shows them)`}</Text>)
+  if (open.length > shown.length) rows.push(<Text key="u-more" dimColor>{`and ${open.length - shown.length} more (left_undone_list shows them, 40 a page)`}</Text>)
   if (open.length === 0) rows.push(<Text key="u-none" dimColor>Nothing open.</Text>)
 
   if (open.length > 0) {

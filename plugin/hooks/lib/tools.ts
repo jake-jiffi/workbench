@@ -76,8 +76,8 @@ export async function registerTools($: EngineInterface): Promise<void> {
   })
   await $.tool.register({
     name: 'left_undone_list',
-    description: 'List open left-undone items (id, tag, text).',
-    inputSchema: { type: 'object', properties: {} },
+    description: 'List open left-undone items (id, tag, text), one page at a time.',
+    inputSchema: { type: 'object', properties: { page: { type: 'integer', minimum: 1, description: 'Which page of the list to show, from 1. Without it, the first page. The reply says where it is and which page comes next.' } } },
     isDeferred: true,
   })
 }
@@ -108,9 +108,20 @@ export async function toolResolve($: EngineInterface, e: { id?: unknown; note?: 
   return found ? reply(`${id} marked done. The owner can reopen it for 7 days.`) : reply(`No open item ${id}. left_undone_list shows what is open.`, true)
 }
 
-export async function toolList($: EngineInterface) {
+/** Items a page of left_undone_list shows. The pane and the finish request say "40 a page" too. */
+export const LIST_PAGE = 40
+
+export async function toolList($: EngineInterface, e: { page?: unknown } = {}) {
   const open = openItems({ items: scopeItems((await loadStore($)).items, rootDir()) })
   if (!open.length) return reply('Nothing is left undone.')
-  const lines = open.slice(0, 40).map(i => `${i.id} [${i.tag}, ${i.sources[0]?.label ?? ''}]${i.flag ? ` (${i.flag})` : ''}${unscopedTag(i)} ${i.text}`)
-  return reply(lines.join('\n') + (open.length > 40 ? `\n(and ${open.length - 40} more)` : ''))
+  const given = e.page === undefined || e.page === null || e.page === '' ? 1 : Number(e.page)
+  if (!Number.isInteger(given) || given < 1) return reply(`"${String(e.page)}" is not a page number. Give a whole number from 1.`, true)
+  const pages = Math.ceil(open.length / LIST_PAGE)
+  if (given > pages) return reply(`No page ${given}: ${open.length} open ${open.length === 1 ? 'item makes' : 'items make'} ${pages} ${pages === 1 ? 'page' : 'pages'}.`, true)
+  const from = (given - 1) * LIST_PAGE
+  const shown = open.slice(from, from + LIST_PAGE)
+  const lines = shown.map(i => `${i.id} [${i.tag}, ${i.sources[0]?.label ?? ''}]${i.flag ? ` (${i.flag})` : ''}${unscopedTag(i)} ${i.text}`)
+  const last = from + shown.length
+  const where = `${from + 1}-${last} of ${open.length}`
+  return reply(lines.join('\n') + `\n(${last < open.length ? `${where}: page ${given + 1} for the rest` : `${where}, the end`})`)
 }

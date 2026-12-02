@@ -477,7 +477,7 @@ export const register: Register = (on, options) => {
     const name = String(e.tool)
     if (name === TOOL_ADD) return toolAdd($, e as unknown as { text?: unknown; kind?: unknown; agentId?: string }, opts)
     if (name === TOOL_RESOLVE) return toolResolve($, e as unknown as { id?: unknown; note?: unknown })
-    if (name === TOOL_LIST) return toolList($)
+    if (name === TOOL_LIST) return toolList($, e as unknown as { page?: unknown })
     if (name === TOOL_BRIEF) return toolHandoverBrief($, e as unknown as { last_ask?: unknown }, settings.control)
     if (name === TOOL_CLEAR) return toolHandoverClear($, e as unknown as { last_ask?: unknown; carry?: unknown; watchers?: unknown }, settings.control)
     if (!ws.current) return next(e)
