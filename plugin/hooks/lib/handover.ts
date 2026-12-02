@@ -77,7 +77,7 @@ export function buildBrief(i: BriefInput): string {
   const open = i.undone.filter(u => u.status === 'open')
   if (!open.length) out.push('- nothing')
   for (const u of open.slice(0, 25)) out.push(`- ${u.id} [${u.tag}, ${u.sources[0]?.label ?? 'unknown'}, ${Math.max(0, Math.floor((i.now - u.firstAt) / 86_400_000))}d]${unscopedTag(u)} ${clipLine(u.text, 200)}`)
-  if (open.length > 25) out.push(`(and ${open.length - 25} more: left_undone_list shows them)`)
+  if (open.length > 25) out.push(`(and ${open.length - 25} more: left_undone_list shows them, 40 a page)`)
 
   out.push('', `The last thing ${who()} asked (verbatim, from Claude):`)
   out.push(i.lastAsk.trim() ? `> ${clipLine(i.lastAsk, LAST_ASK_MAX)}` : `> (not recorded: ask ${who()} what they last wanted)`)

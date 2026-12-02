@@ -171,5 +171,5 @@ test('merged PRs sort to the top of the finish request', async () => {
   const many = addCandidates(emptyStore(), Array.from({ length: 12 }, (_, i) => cand(`I'll tidy part ${i} later`)), o).store
   const more = { ...many, items: [...many.items, ...many.items.map((x, i) => ({ ...x, id: `U${100 + i}`, key: `${x.key}b` }))] }
   expect(finishRequest(more).split('\n').filter(l => l.startsWith('- '))).toHaveLength(15)
-  expect(finishRequest(more)).toContain('(and 9 more: left_undone_list shows them)')
+  expect(finishRequest(more)).toContain('(and 9 more: left_undone_list shows them, 40 a page)')
 })

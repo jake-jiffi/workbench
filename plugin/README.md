@@ -54,7 +54,7 @@ It reads a builder's final report (the headings `Not done`, `Couldn't run it`, `
 
 `✓ done` resolves an item, `– drop` blocks the same words for 14 days, `x` twice clears all, `f` puts a request to finish them in the prompt box (it sends only with `finishSends` on). Claude resolves with `left_undone_resolve`; those show in a fold with a reopen button for 7 days.
 
-Five tools are registered once at session start (`left_undone_add`, `left_undone_resolve`, `left_undone_list`, `handover_brief`, `handover_clear`) and one static section is added to the system prompt, the same text on every request, so the prompt cache is never broken by this plugin.
+Five tools are registered once at session start (`left_undone_add`, `left_undone_resolve`, `left_undone_list` (40 items a page, an optional `page` for the rest), `handover_brief`, `handover_clear`) and one static section is added to the system prompt, the same text on every request, so the prompt cache is never broken by this plugin.
 
 ## Accounts, usage and the swap
 

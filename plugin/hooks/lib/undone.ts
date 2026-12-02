@@ -500,7 +500,7 @@ export const FINISH_MAX = 15
 export function finishRequest(store: { items: UndoneItem[] }): string {
   const open = openItems(store)
   const lines = open.slice(0, FINISH_MAX).map(i => `- ${i.id} [${i.tag}, ${i.sources[0]?.label ?? 'unknown'}]${i.flag ? ` (${i.flag})` : ''}${unscopedTag(i)} ${i.text}`)
-  const more = open.length > FINISH_MAX ? `\n(and ${open.length - FINISH_MAX} more: left_undone_list shows them)` : ''
+  const more = open.length > FINISH_MAX ? `\n(and ${open.length - FINISH_MAX} more: left_undone_list shows them, 40 a page)` : ''
   return [
     'These are yours, left undone from earlier. For each one: do it, or say in one line why not, then call left_undone_resolve with its id. Leave what is waiting on the owner alone.',
     ...lines,
